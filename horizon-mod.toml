@@ -1,0 +1,62 @@
+id = "crystal_visuals"
+name = "Crystal Visuals"
+version = "0.1.0"
+description = "Clean-room PvP visuals, hand shaders, glass armor, viewmodel, low fire, low shield, custom block outline, fullbright, shulker peek, inventory HUD, armor status HUD, and target HUD."
+authors = ["liqttt"]
+license = "MIT"
+credits = "Inspired by Soup Visual (Padej_); includes clean-room Rust ports of View Model (I-No-oNe, MIT), ShulkerBoxTooltip (MisterPeModder, MIT), and uku's Armor HUD (uku3lig, MIT)"
+homepage = "https://github.com/liqttt/crystal-visuals"
+issues = "https://github.com/liqttt/crystal-visuals/issues"
+api = "0.2"
+side = "client"
+capabilities = ["registries"]
+
+[native]
+game = "26.3"
+horizon = "f1bb66f353cf67f2aa4665293fc75c8d91186fc7"
+mixins = "e59da9094f0c2fdda6c627fe9eff22dec6a906f0"
+
+[[native.mixin]]
+id = "hand_and_inv_hook"
+target = "horizon_client::game::totem::Game::item_activation_geometry"
+kind = "HEAD"
+helper = "src/mixins/hand_and_inv.rs"
+bindings = [
+    { name = "out", ty = "&mut Vec<Vertex>", value = "out" },
+]
+
+[[native.mixin]]
+id = "player_armor_glass"
+target = "horizon_client::game::armor_stands::Game::stack_armor_layers"
+kind = "RETURN"
+helper = "src/mixins/player_armor.rs"
+bindings = [
+    { name = "layers", ty = "Vec<(&Part, [f32; 4], u32, u32, bool)>", value = "$value" },
+]
+
+[[native.mixin]]
+id = "worn_armor_glass"
+target = "horizon_client::game::armor_stands::Game::worn_armor_layers"
+kind = "RETURN"
+helper = "src/mixins/worn_armor.rs"
+bindings = [
+    { name = "layers", ty = "Vec<(&Part, [f32; 4], u32, u32, bool)>", value = "$value" },
+]
+
+[[native.mixin]]
+id = "inv_snapshot_hook"
+target = "horizon_client::game::Game::hud"
+kind = "HEAD"
+helper = "src/mixins/inv_snapshot.rs"
+bindings = [
+    { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+]
+
+[[native.mixin]]
+id = "fullbright_hook"
+target = "horizon_client::game::bossbars::Game::publish_boss_bars"
+kind = "HEAD"
+helper = "src/mixins/fullbright_tick.rs"
+bindings = [
+    { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+]

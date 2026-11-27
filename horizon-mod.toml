@@ -45,7 +45,7 @@ bindings = [
 
 [[native.mixin]]
 id = "inv_snapshot_hook"
-target = "horizon_client::game::Game::hud"
+target = "horizon_client::game::Game::hud_layers"
 kind = "HEAD"
 helper = "src/mixins/inv_snapshot.rs"
 bindings = [

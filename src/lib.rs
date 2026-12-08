@@ -970,7 +970,12 @@ impl Hooks for CrystalVisualsMod {
         let time_s = rt.elapsed_secs();
         drop(rt);
 
+        let allow_fullbright = host
+            .client_session()
+            .client_server()
+            .is_some_and(|s| s.integrated_local);
         if cfg.fullbright_enabled
+            && allow_fullbright
             && let Some(player) = host.local_player()
             && let Some(eye) = player.entity().eye_position(host)
         {

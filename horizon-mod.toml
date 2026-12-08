@@ -13,7 +13,7 @@ capabilities = ["registries"]
 
 [native]
 game = "26.3"
-horizon = "f1bb66f353cf67f2aa4665293fc75c8d91186fc7"
+horizon = "11cd4438f756aa5ed1fb90802dfde0cf7a9e38be"
 mixins = "e59da9094f0c2fdda6c627fe9eff22dec6a906f0"
 
 [[native.mixin]]
@@ -41,15 +41,6 @@ kind = "RETURN"
 helper = "src/mixins/worn_armor.rs"
 bindings = [
     { name = "layers", ty = "Vec<(&Part, [f32; 4], u32, u32, bool)>", value = "$value" },
-]
-
-[[native.mixin]]
-id = "inv_snapshot_hook"
-target = "horizon_client::game::Game::hud_layers"
-kind = "HEAD"
-helper = "src/mixins/inv_snapshot.rs"
-bindings = [
-    { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
 ]
 
 [[native.mixin]]

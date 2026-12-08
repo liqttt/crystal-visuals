@@ -275,11 +275,7 @@ pub fn draw_target_hud(
 
     draw_bordered_panel(draw, x, y, w, h, 0xC6_10_13_1C, accent);
     let pad = 5.0 * scale;
-    let title = if t.name.len() > 13 {
-        format!("{}..", &t.name[..12])
-    } else {
-        t.name.clone()
-    };
+    let title = truncate_name(&t.name, 12);
     draw.text(&title, [x + pad, y + 4.0 * scale], 0xFF_FF_FF_FF, true);
 
     let hp_str = if t.absorption > 0.05 {
@@ -364,6 +360,16 @@ fn draw_bordered_panel(
     draw.fill([x + w - 1.0, y, 1.0, h], border);
 }
 
+fn truncate_name(name: &str, max_chars: usize) -> String {
+    let mut chars = name.chars();
+    let prefix: String = chars.by_ref().take(max_chars).collect();
+    if chars.nth(1).is_some() {
+        format!("{prefix}..")
+    } else {
+        name.to_owned()
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -374,5 +380,15 @@ mod tests {
         assert_eq!(durability_color(60, 100).1, 0xFF_FF_DD_55);
         assert_eq!(durability_color(80, 100).1, 0xFF_FF_88_33);
         assert_eq!(durability_color(95, 100).1, 0xFF_FF_44_44);
+    }
+
+    #[test]
+    fn truncate_name_cuts_at_char_boundary_for_multibyte_names() {
+        assert_eq!(truncate_name("Skeleton", 12), "Skeleton");
+        assert_eq!(truncate_name("1234567890123", 12), "1234567890123");
+        assert_eq!(truncate_name("12345678901234", 12), "123456789012..");
+        // Multi-byte UTF-8 where byte 12 would land inside a character
+        assert_eq!(truncate_name("İskeletŞövalyesi", 12), "İskeletŞöval..");
+        assert_eq!(truncate_name("🔥🔥🔥ZombieBoss🔥🔥", 12), "🔥🔥🔥ZombieBos..");
     }
 }

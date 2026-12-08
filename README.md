@@ -8,7 +8,7 @@ A clean-room Rust PvP & visual enhancement native mod for **Horizon 26.3**, comb
 
 ## Features
 
-- **Fullbright:** Simple on/off toggle (default `false`) that enables full lightmap brightness via `game.renderer.fullbright` plus camera-local `ColoredLight`.
+- **Fullbright:** Simple on/off toggle (default `false`) that enables full lightmap brightness via `game.renderer.fullbright` plus camera-local `ColoredLight` (respecting Horizon's `fullbright_held` restriction so it stays off on remote servers and LAN guests).
 - **Hand Shaders (Native Mixin):** First-person hand and held-item shaders (`Glass`, `Chams`, `Invert`, `Glint`) with adjustable alpha and chroma cycling.
 - **Armor Visual Style (Native Mixin):** Customizes player and worn armor layers (`Glass`, `Tinted`, `Chroma`, `Force Glint`, `Hidden`) with adjustable glass alpha.
 - **ViewModel & Low Shield:** Independent main-hand and off-hand translation (`X`/`Y`/`Z`), rotation (`Pitch`/`Yaw`/`Roll`), and scale, plus lowered shield offset (`Low Shield`).
@@ -22,7 +22,7 @@ A clean-room Rust PvP & visual enhancement native mod for **Horizon 26.3**, comb
   - **Inventory HUD:** Configurable 3x9 main inventory overlay with item counts, durability bars, position (`X`/`Y`), and scale.
   - **Armor Status HUD:** Armor pieces + off-hand with color-coded durability values.
   - **Combat Counters HUD:** Live counts for Totems, Golden Apples, Ender Pearls, and Arrows, with configurable scale and screen position (`X %` / `Y %`).
-  - **Target HUD:** Compact floating card showing the targeted entity's name, live health bar, and distance, with configurable scale; clears immediately when the target dies or is out of sight.
+  - **Target HUD:** Compact floating card showing the targeted entity's name, live health bar, and distance, with configurable scale; clears immediately when the target dies or after ~800 ms when out of sight.
 
 ## Screenshots
 

@@ -1,6 +1,6 @@
 id = "crystal_visuals"
 name = "Crystal Visuals"
-version = "0.1.0"
+version = "0.1.1"
 description = "Clean-room PvP visuals, hand shaders, glass armor, viewmodel, low fire, low shield, custom block outline, fullbright, shulker peek, inventory HUD, armor status HUD, and target HUD."
 authors = ["liqttt"]
 license = "MIT"

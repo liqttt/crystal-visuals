@@ -74,7 +74,7 @@ pub fn on_armor_layers(layers: &mut Vec<([f32; 4], u32, u32, bool)>) -> bool {
     true
 }
 
-/// Native mixin entry point called from `src/mixins/inv_snapshot.rs` (`Game::hud`).
+/// Native mixin entry point called from `src/mixins/fullbright_tick.rs` (`bossbars::Game::publish_boss_bars`).
 pub fn on_inventory_snapshot(slots: &[Option<(String, u32, u32)>; 36]) {
     let Ok(mut rt) = runtime().lock() else {
         return;
@@ -134,11 +134,24 @@ pub fn on_inventory_snapshot(slots: &[Option<(String, u32, u32)>; 36]) {
     rt.inv.pearls = pearls;
 }
 
-/// Returns `true` when both the master toggle and Fullbright are enabled.
-pub fn is_fullbright_enabled() -> bool {
-    runtime()
-        .lock()
-        .is_ok_and(|rt| rt.config.enabled && rt.config.fullbright_enabled)
+/// Returns `Some(enabled)` when Crystal Visuals' fullbright state changes so the mixin can
+/// sync Horizon's own `settings.extras.fullbright` toggle instead of overwriting `renderer.fullbright` every tick.
+pub fn take_fullbright_extra_sync() -> Option<bool> {
+    let Ok(mut rt) = runtime().lock() else {
+        return None;
+    };
+    let want = rt.config.enabled && rt.config.fullbright_enabled;
+    match rt.last_fullbright_extra {
+        Some(prev) if prev == want => None,
+        None if !want => {
+            rt.last_fullbright_extra = Some(false);
+            None
+        }
+        _ => {
+            rt.last_fullbright_extra = Some(want);
+            Some(want)
+        }
+    }
 }
 
 /// Returns the currently targeted entity's network id if Target HUD or Hit Particles are active.
@@ -152,7 +165,7 @@ pub fn active_target_entity_id() -> Option<u32> {
     rt.target_entity_id
 }
 
-/// Called from `src/mixins/inv_snapshot.rs` (`Game::hud`) with the client mob's real health & hurt_time.
+/// Called from `src/mixins/fullbright_tick.rs` (`bossbars::Game::publish_boss_bars`) with the client mob's real health & hurt_time.
 pub fn on_target_mob_state(entity_id: u32, health: f32, max_health: f32, hurt_time: i32) {
     let Ok(mut rt) = runtime().lock() else {
         return;
@@ -389,7 +402,7 @@ impl Hooks for CrystalVisualsMod {
                     "crystal_visuals.hand_shader.invert",
                     "crystal_visuals.hand_shader.glint",
                 ],
-                1,
+                0,
             )
             .tooltip("crystal_visuals.setting.hand_shader.tooltip"),
         );
@@ -718,7 +731,7 @@ impl Hooks for CrystalVisualsMod {
         let _ = registrar.register_setting(SettingSpec::toggle(
             "target_hud_enabled",
             "crystal_visuals.setting.target_hud_enabled",
-            true,
+            false,
         ));
         let _ = registrar.register_setting(SettingSpec::range(
             "target_hud_scale",

@@ -129,36 +129,6 @@ pub fn fire_overlay_argb(mode: FireColorMode, alpha_frac: f32, time_s: f32) -> O
     Some(argb(a, rgb))
 }
 
-/// Builds a 16-segment conical China Hat mesh above `eye_pos` using `WorldQuad`s.
-pub fn build_china_hat_quads(
-    head_top: [f64; 3],
-    radius: f64,
-    height: f64,
-    alpha: u8,
-    rgb: u32,
-) -> Vec<WorldQuad> {
-    const SEGMENTS: usize = 16;
-    let apex = [head_top[0], head_top[1] + height, head_top[2]];
-    let color = argb(alpha, rgb);
-    let mut quads = Vec::with_capacity(SEGMENTS);
-    for i in 0..SEGMENTS {
-        let a0 = (i as f64 / SEGMENTS as f64) * std::f64::consts::TAU;
-        let a1 = ((i + 1) as f64 / SEGMENTS as f64) * std::f64::consts::TAU;
-        let p0 = [
-            head_top[0] + radius * a0.cos(),
-            head_top[1],
-            head_top[2] + radius * a0.sin(),
-        ];
-        let p1 = [
-            head_top[0] + radius * a1.cos(),
-            head_top[1],
-            head_top[2] + radius * a1.sin(),
-        ];
-        quads.push(WorldQuad::new([apex, p0, p1, apex], color, WorldDepth::Tested));
-    }
-    quads
-}
-
 /// Builds an expanding, fading world-space ring of `WorldLine`s for a jump circle.
 pub fn build_jump_circle_lines(
     center: [f64; 3],
@@ -184,20 +154,6 @@ pub fn build_jump_circle_lines(
         2.0,
     ));
     lines
-}
-
-/// Builds an orbiting/bobbing target halo ring around a targeted entity.
-pub fn build_target_ring_lines(
-    pos: [f64; 3],
-    height: f32,
-    time_s: f32,
-    rgb: u32,
-) -> Vec<WorldLine> {
-    let h = (height.max(0.5)) as f64;
-    let wave = ((time_s * 3.2).sin() * 0.5 + 0.5) as f64;
-    let y = pos[1] + 0.1 + wave * (h - 0.2).max(0.1);
-    let color = argb(225, rgb);
-    build_horizontal_ring([pos[0], y, pos[2]], 0.58, 24, color, 2.4)
 }
 
 fn build_horizontal_ring(
@@ -285,35 +241,6 @@ pub fn build_block_fill_quads(pos: [i32; 3], boxes: &[[f64; 6]], argb_color: u32
     quads
 }
 
-/// Simulates a vanilla thrown projectile trajectory (e.g., Ender Pearl: speed=1.5, gravity=0.03, drag=0.99).
-pub fn build_projectile_trajectory(
-    eye: [f64; 3],
-    yaw_deg: f32,
-    pitch_deg: f32,
-    speed: f64,
-    gravity: f64,
-    drag: f64,
-    steps: usize,
-) -> Vec<[f64; 3]> {
-    let yaw = f64::from(yaw_deg).to_radians();
-    let pitch = f64::from(pitch_deg).to_radians();
-    let mut vx = -yaw.sin() * pitch.cos() * speed;
-    let mut vy = -pitch.sin() * speed;
-    let mut vz = yaw.cos() * pitch.cos() * speed;
-
-    let mut pos = [eye[0], eye[1] - 0.1, eye[2]];
-    let mut pts = Vec::with_capacity(steps + 1);
-    pts.push(pos);
-    for _ in 0..steps {
-        pos = [pos[0] + vx, pos[1] + vy, pos[2] + vz];
-        pts.push(pos);
-        vx *= drag;
-        vy = vy * drag - gravity;
-        vz *= drag;
-    }
-    pts
-}
-
 /// Maps all 17 vanilla shulker box item IDs to their ShulkerBoxTooltip-style ARGB accent color.
 pub fn shulker_box_tint_argb(item_id: &str) -> u32 {
     match item_id {
@@ -380,18 +307,11 @@ mod tests {
 
     #[test]
     fn world_visual_builders_produce_valid_geometry() {
-        let hat = build_china_hat_quads([0.0, 66.0, 0.0], 0.55, 0.25, 160, 0xFF_AA_00);
-        assert_eq!(hat.len(), 16);
-
         let ring = build_jump_circle_lines([0.0, 64.0, 0.0], 0.2, 0.8, 0x55_DD_FF);
         assert_eq!(ring.len(), 52);
         assert!(build_jump_circle_lines([0.0, 64.0, 0.0], 1.0, 0.8, 0x55_DD_FF).is_empty());
 
         let fill = build_block_fill_quads([1, 64, 2], &[], 0x30_55_DD_FF);
         assert_eq!(fill.len(), 6);
-
-        let traj = build_projectile_trajectory([0.0, 65.62, 0.0], 0.0, -20.0, 1.5, 0.03, 0.99, 24);
-        assert_eq!(traj.len(), 25);
-        assert!(traj[24][2] > traj[0][2]);
     }
 }

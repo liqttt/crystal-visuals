@@ -1,9 +1,9 @@
 fn fullbright_hook(game: &mut Game<'_>) {
-    if mod_crystal_visuals::is_fullbright_enabled()
-        && !game.settings.fullbright_held
-        && let Some(r) = game.renderer.as_mut()
-    {
-        r.fullbright = true;
+    if let Some(enabled) = mod_crystal_visuals::take_fullbright_extra_sync() {
+        game.settings.extras.fullbright = enabled;
+        if let Some(r) = game.renderer.as_mut() {
+            r.fullbright = enabled && !game.settings.fullbright_held;
+        }
     }
 
     let slots: [Option<(String, u32, u32)>; 36] = std::array::from_fn(|i| {

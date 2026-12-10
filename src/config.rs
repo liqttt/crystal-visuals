@@ -171,7 +171,7 @@ impl Default for CrystalConfig {
             fullbright_enabled: false,
             fullbright_tint_rgb: 0xFF_FF_FF,
 
-            hand_shader: HandShaderMode::Glass,
+            hand_shader: HandShaderMode::Off,
             hand_glass_alpha: 135,
             hand_tint_rgb: 0x7A_C8_FF,
             hand_chroma: false,
@@ -225,7 +225,7 @@ impl Default for CrystalConfig {
             combat_counter_scale: 1.0,
             combat_counter_x: 50.0,
             combat_counter_y: 83.0,
-            target_hud_enabled: true,
+            target_hud_enabled: false,
             target_hud_scale: 0.85,
         }
     }
@@ -297,6 +297,7 @@ pub struct CrystalRuntime {
     pub target_entity_id: Option<u32>,
     pub target_last_hurt_time: i32,
     pub custom_fire_requested: bool,
+    pub last_fullbright_extra: Option<bool>,
     pub seed_rng: u64,
 }
 
@@ -323,6 +324,7 @@ impl Default for CrystalRuntime {
             target_entity_id: None,
             target_last_hurt_time: 0,
             custom_fire_requested: false,
+            last_fullbright_extra: None,
             seed_rng: 0x9E37_79B9_7F4A_7C15,
         }
     }
@@ -404,6 +406,8 @@ mod tests {
         let cfg = CrystalConfig::default();
         assert!(!cfg.enabled, "master toggle must default to false");
         assert!(!cfg.fullbright_enabled, "fullbright must default to false");
+        assert_eq!(cfg.hand_shader, HandShaderMode::Off, "hand shader must default to off");
+        assert!(!cfg.target_hud_enabled, "target HUD must default to false");
     }
 
     #[test]

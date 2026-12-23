@@ -1,6 +1,6 @@
 id = "crystal_visuals"
 name = "Crystal Visuals"
-version = "0.1.2"
+version = "0.1.3"
 description = "Clean-room PvP visuals, hand shaders, glass armor, viewmodel, low fire, low shield, custom block outline, fullbright, shulker peek, inventory HUD, armor status HUD, and target HUD."
 authors = ["liqttt"]
 license = "MIT"
@@ -12,9 +12,9 @@ side = "client"
 capabilities = ["registries"]
 
 [native]
-game = "26.3"
-horizon = "7ec3f5b46c2cd06bff377e8080bffef3e7edff19"
-mixins = "e59da9094f0c2fdda6c627fe9eff22dec6a906f0"
+game = "26.4.1"
+horizon = "fe2aeab55844548807f4d4569ef6d4eae54906b1"
+mixins = "4b21053b491513f3991272cca1898e39889de06c"
 
 [[native.mixin]]
 id = "hand_and_inv_hook"

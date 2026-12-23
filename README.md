@@ -1,6 +1,6 @@
 # Crystal Visuals (`crystal_visuals`)
 
-A clean-room Rust PvP & visual enhancement native mod for **Horizon 26.3**, combining requested PvP HUDs, viewmodel adjustments, shulker peek tooltips, custom overlays, and 3D world visuals in a single configurable package.
+A clean-room Rust PvP & visual enhancement native mod for **Horizon 26.4.1**, combining requested PvP HUDs, viewmodel adjustments, shulker peek tooltips, custom overlays, and 3D world visuals in a single configurable package.
 
 > [!WARNING]
 > **Multiplayer Warning**

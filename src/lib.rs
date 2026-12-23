@@ -1,5 +1,5 @@
 #![deny(unsafe_code)]
-//! Crystal Visuals (`crystal_visuals`) — a clean-room PvP & visual enhancement mod for Horizon 26.3.
+//! Crystal Visuals (`crystal_visuals`) — a clean-room PvP & visual enhancement mod for Horizon 26.4.1.
 //!
 //! Includes MIT-licensed ports of:
 //! - View Model by I-No-oNe (`https://github.com/I-No-oNe/View-Model`)

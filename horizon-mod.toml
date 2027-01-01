@@ -1,6 +1,6 @@
 id = "crystal_visuals"
 name = "Crystal Visuals"
-version = "0.1.3"
+version = "0.1.4"
 description = "Clean-room PvP visuals, hand shaders, glass armor, viewmodel, low fire, low shield, custom block outline, fullbright, shulker peek, inventory HUD, armor status HUD, and target HUD."
 authors = ["liqttt"]
 license = "MIT"
@@ -13,7 +13,7 @@ capabilities = ["registries"]
 
 [native]
 game = "26.4.1"
-horizon = "fe2aeab55844548807f4d4569ef6d4eae54906b1"
+horizon = "0632bb989214233e82dcd837950a521c15d97d02"
 mixins = "4b21053b491513f3991272cca1898e39889de06c"
 
 [[native.mixin]]
@@ -31,7 +31,7 @@ target = "horizon_client::game::armor_stands::Game::stack_armor_layers"
 kind = "RETURN"
 helper = "src/mixins/player_armor.rs"
 bindings = [
-    { name = "layers", ty = "Vec<(&Part, [f32; 4], u32, u32, bool)>", value = "$value" },
+    { name = "layers", ty = "Vec<(&Arc<Part>, [f32; 4], u32, u32, bool)>", value = "$value" },
 ]
 
 [[native.mixin]]
@@ -40,7 +40,7 @@ target = "horizon_client::game::armor_stands::Game::worn_armor_layers"
 kind = "RETURN"
 helper = "src/mixins/worn_armor.rs"
 bindings = [
-    { name = "layers", ty = "Vec<(&Part, [f32; 4], u32, u32, bool)>", value = "$value" },
+    { name = "layers", ty = "Vec<(&Arc<Part>, [f32; 4], u32, u32, bool)>", value = "$value" },
 ]
 
 [[native.mixin]]

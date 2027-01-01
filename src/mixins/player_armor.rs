@@ -1,6 +1,6 @@
 fn player_armor_glass(
-    mut layers: Vec<(&Part, [f32; 4], u32, u32, bool)>,
-) -> Vec<(&Part, [f32; 4], u32, u32, bool)> {
+    mut layers: Vec<(&Arc<Part>, [f32; 4], u32, u32, bool)>,
+) -> Vec<(&Arc<Part>, [f32; 4], u32, u32, bool)> {
     if layers.is_empty() {
         return layers;
     }
